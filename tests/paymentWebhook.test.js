@@ -45,7 +45,7 @@ describe("POST /webhooks/payment", () => {
     expect(await PaymentEvent.countDocuments()).toBe(0);
   });
 
-  test("currently exposes the duplicate-delivery defect", async () => {
+  test("records an identical repeated delivery as a duplicate", async () => {
     const event = {
       id: "evt_duplicate",
       type: "payment.succeeded",

@@ -1,0 +1,32 @@
+
+const mongoose = require("mongoose");
+
+// Stores each valid delivery separately from the canonical event.
+const deliveryAttemptSchema = new mongoose.Schema(
+  {
+    providerEventId: {
+      type: String,
+      required: true,
+      index: true
+    },
+    eventType: {
+      type: String,
+      required: true
+    },
+    payload: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {}
+    },
+    outcome: {
+      type: String,
+      enum: ["accepted", "duplicate", "conflict"],
+      required: true
+    },
+    detail: {
+      type: String
+    }
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("DeliveryAttempt", deliveryAttemptSchema);

@@ -1,7 +1,7 @@
 
 const mongoose = require("mongoose");
 
-// Stores each valid delivery separately from the canonical event.
+// Stores each delivery attempt separately from the canonical event.
 const deliveryAttemptSchema = new mongoose.Schema(
   {
     providerEventId: {
@@ -19,10 +19,16 @@ const deliveryAttemptSchema = new mongoose.Schema(
     },
     outcome: {
       type: String,
-      enum: ["accepted", "duplicate", "conflict"],
+      enum: ["accepted", "duplicate", "conflict", "failed"],
       required: true
     },
     detail: {
+      type: String
+    },
+    failureStage: {
+      type: String
+    },
+    errorMessage: {
       type: String
     }
   },

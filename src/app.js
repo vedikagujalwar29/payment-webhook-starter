@@ -3,7 +3,11 @@ const paymentWebhookRouter = require("./routes/paymentWebhook");
 
 const app = express();
 
-app.use(express.json());
+app.use(express.json({
+  verify: (req, res, buf) => {
+    req.rawBody = Buffer.from(buf);
+  }
+}));
 app.use("/webhooks", paymentWebhookRouter);
 
 app.get("/health", (req, res) => {
